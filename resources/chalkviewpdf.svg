@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>ChalkViewPDF</title>
+  <path d="M58 12h96l52 52v164a16 16 0 0 1-16 16H58a16 16 0 0 1-16-16V28a16 16 0 0 1 16-16Z" fill="#fff" stroke="#c9cdd4" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M154 12v42a10 10 0 0 0 10 10h42" fill="#edf0f3" stroke="#c9cdd4" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="10" y="120" width="236" height="72" rx="12" fill="#d92d36"/>
+  <text x="128" y="168" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="700" letter-spacing="-1.2" fill="#fff">ChalkViewPDF</text>
+</svg>

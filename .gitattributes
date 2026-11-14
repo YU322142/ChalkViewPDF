@@ -1,0 +1,2 @@
+# Preserve vendored resources and license files byte-for-byte on every platform.
+* -text

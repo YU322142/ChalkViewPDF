@@ -1,0 +1,114 @@
+{
+  "name": "chalkviewpdf",
+  "version": "0.2.3",
+  "private": true,
+  "description": "Offline PDF reader for Windows touch displays with reading and presentation modes",
+  "author": "ChalkViewPDF contributors",
+  "license": "MIT",
+  "main": "app/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/core.test.cjs",
+    "test:desktop": "node tests/run-desktop.cjs",
+    "test:races": "node tests/run-races.cjs",
+    "test:layout": "node tests/run-layout.cjs",
+    "package:dir": "electron-builder --win dir --x64",
+    "package:installer": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.3.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.chalkviewpdf.reader",
+    "productName": "ChalkViewPDF",
+    "copyright": "Copyright © 2026 ChalkViewPDF contributors",
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "app/**",
+      "ui/**",
+      "vendor/pdfjs/**",
+      "resources/chalkviewpdf.ico",
+      "resources/chalkviewpdf-document.ico",
+      "resources/chalkviewpdf.svg",
+      "resources/demo.pdf",
+      "LICENSE",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      }
+    ],
+    "extraFiles": [
+      {
+        "from": "README.txt",
+        "to": "README.txt"
+      },
+      {
+        "from": "resources/demo.pdf",
+        "to": "Demo.pdf"
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "node_modules/electron/dist/LICENSE",
+        "to": "LICENSE.electron.txt"
+      },
+      {
+        "from": "vendor/pdfjs/LICENSE",
+        "to": "LICENSE.pdfjs.txt"
+      },
+      {
+        "from": "ui/icons/LICENSE.txt",
+        "to": "LICENSE.fluent-icons.txt"
+      },
+      {
+        "from": "THIRD_PARTY_NOTICES.txt",
+        "to": "THIRD_PARTY_NOTICES.txt"
+      },
+      {
+        "from": "licenses",
+        "to": "licenses"
+      }
+    ],
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "ChalkViewPDF.PDF",
+        "description": "ChalkViewPDF PDF Document",
+        "role": "Viewer",
+        "icon": "chalkviewpdf-document.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "executableName": "ChalkViewPDF",
+      "icon": "resources/chalkviewpdf.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": false,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "artifactName": "ChalkViewPDF-${version}-Setup-x64.${ext}",
+      "include": "resources/installer.nsh"
+    }
+  }
+}

@@ -1,0 +1,51 @@
+ChalkViewPDF 0.2.3 — Third-party notices
+
+Application customization code: MIT (see LICENSE).
+
+Electron 45.3.2
+https://www.electronjs.org/
+Electron's MIT license and Chromium's third-party notices are included with the distribution
+as LICENSE.electron.txt and LICENSES.chromium.html. The bundled Electron runtime also
+contains Chromium, Node.js and their third-party software.
+
+PDF.js 6.5.438, build 0a4153349
+https://github.com/mozilla/pdf.js/releases/tag/v6.5.438
+Copyright Mozilla Foundation and contributors. Apache License 2.0.
+The pinned upstream JavaScript/viewer distribution is included under vendor/pdfjs.
+Four substitute fonts are replaced with unmodified Liberation Fonts 2.1.5 (OFL-1.1);
+see vendor/pdfjs/LOCAL_CHANGES.md and licenses/ASSETS.json for the exact changes.
+The full upstream LICENSE and per-resource font/decoder notices remain in that directory.
+The application's readerHtml wrapper adds references to the local customization scripts
+and a restricted content policy at runtime; the upstream JavaScript files are not rewritten.
+
+Upstream download:
+https://github.com/mozilla/pdf.js/releases/download/v6.5.438/pdfjs-6.5.438-dist.zip
+SHA-256: fcbe9ba21d9911843e3502adc178a7f549a524a4055f887bedc942e5490c6ba1
+
+No third-party logos, document content or handwritten annotations from the supplied
+reference screenshot are distributed. The included sample document was generated for
+this application.
+
+Build-only tooling: electron-builder 26.18.0 and its dependencies are used to package
+the application. They are not required on the teaching computer.
+
+Microsoft Fluent UI System Icons — toolbar icons, 24 Regular (@fluentui/svg-icons 1.1.345)
+https://github.com/microsoft/fluentui-system-icons
+Copyright (c) Microsoft Corporation. MIT License.
+Unmodified SVG icons and full license are included under ui/icons in the app archive.
+An accessible license copy is also included as LICENSE.fluent-icons.txt.
+
+The ChalkViewPDF application/file icon is an original folded-document design.
+Its editable SVG and rendered assets are included under the application MIT license.
+It does not contain Adobe or other third-party PDF trademarks.
+
+Liberation Fonts 2.1.5 — SIL Open Font License 1.1
+https://github.com/liberationfonts/liberation-fonts/releases/tag/2.1.5
+The four bundled Liberation Sans TTFs retain their original names and OFL notice.
+
+Electron includes FFmpeg under LGPL-2.1-or-later and other Chromium dependencies
+under the licenses in LICENSES.chromium.html. These are not covered by our MIT license.
+The FFmpeg DLL is kept as a separate, replaceable runtime library. Corresponding
+source and Electron patches must accompany the public binary release; source
+details are recorded in licenses/SOURCES.md before publishing. No EULA clause
+restricts modification or reverse engineering for debugging library modifications.

@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light;
+  --toolbar-height: 64px;
+  --toolbar-bg-color: #f7f7f7;
+  --body-bg-color: #e6e6e6;
+  --toolbar-horizontal-padding: 10px;
+  --toolbar-vertical-padding: 8px;
+  --toolbar-icon-bg-color: #2e2e2e;
+  --toolbar-icon-hover-bg-color: #111;
+  --toolbar-border-bottom: 1px solid #c4c4c4;
+  --icon-size: 22px;
+}
+html, body, button, input, select { font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
+body { background: #e6e6e6; }
+#editorModeButtons, #editorModeSeparator, #downloadButton, #secondaryDownload,
+#cursorToolButtons, #viewBookmark, #viewBookmarkSeparator, #viewsManagerAddFileButton,
+#viewsManagerStatus, #viewsManagerStatusAction, #viewsManagerStatusUndo,
+#presentationMode, #secondaryToolbarButtonContainer > .visibleMediumView,
+#toolbarViewer .toolbarButtonSpacer, #toolbarViewer .splitToolbarButtonSeparator,
+#toolbarViewer .verticalToolbarSeparator, #openFile { display: none !important; }
+
+#toolbarContainer { height: var(--toolbar-height); padding: 0 12px; box-shadow: none; }
+#toolbarContainer #toolbarViewer { min-height: 64px; height: auto; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 8px 0; box-sizing: border-box; }
+#toolbarViewer > #toolbarViewerLeft, #toolbarViewer > #toolbarViewerMiddle, #toolbarViewer > #toolbarViewerRight {
+  display: flex; align-items: center; gap: 4px; height: 48px; margin: 0;
+}
+#toolbarContainer #toolbarViewerLeft { margin-inline-start: 0 !important; }
+#toolbarViewerMiddle { flex: 0 0 auto; }
+#toolbarViewerRight { margin-left: auto; }
+#toolbarViewer .toolbarButtonWithContainer { display: flex; align-items: center; height: 44px; }
+#toolbarViewer .toolbarButton, .classroomButton { box-sizing: border-box; min-width: 44px; min-height: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: transparent; border-radius: 5px; position: relative; color: #242424; cursor: pointer; }
+#toolbarViewer .toolbarButton::before, .classroomButton::before { content: ""; position: absolute; width: 24px; height: 24px; inset: auto; top: 50%; left: 50%; margin: 0; transform: translate(-50%,-50%); background-color: currentColor; mask: var(--classroom-icon) center / contain no-repeat; }
+.classroomButton:hover, #toolbarViewer .toolbarButton:hover { background: #e6e6e6; }
+.classroomButton:focus-visible { outline: 2px solid #3478cd; outline-offset: 1px; }
+.classroomButton:disabled { opacity: 0.35; cursor: default; }
+#viewsManagerToggleButton { --classroom-icon: url("/ui/icons/panel_left.svg"); }
+#openDocument { --classroom-icon: url("/ui/icons/folder_open.svg"); }
+#zoomOutButton { --classroom-icon: url("/ui/icons/subtract.svg"); }
+#zoomInButton { --classroom-icon: url("/ui/icons/add.svg"); }
+#classroomFit { --classroom-icon: url("/ui/icons/arrow_fit.svg"); }
+#previous { --classroom-icon: url("/ui/icons/chevron_up.svg"); }
+#next { --classroom-icon: url("/ui/icons/chevron_down.svg"); }
+#classroomRotate { --classroom-icon: url("/ui/icons/arrow_clockwise.svg"); }
+#classroomLayout { --classroom-icon: url("/ui/icons/document_one_page.svg"); }
+#selectionToggle { --classroom-icon: url("/ui/icons/hand_left.svg"); }
+#viewFindButton { --classroom-icon: url("/ui/icons/search.svg"); }
+#printButton { --classroom-icon: url("/ui/icons/print.svg"); }
+#secondaryToolbarToggleButton { --classroom-icon: url("/ui/icons/settings.svg"); }
+#classroomPresentation { --classroom-icon: url("/ui/icons/slide_play.svg"); display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 96px; font-size: 15px; font-weight: 500; }
+#classroomPresentation::before { position: static; transform: none; flex: 0 0 24px; }
+#presentationMenuToggle { --classroom-icon: url("/ui/icons/more_horizontal.svg"); }
+#classroomLayout[aria-pressed="true"] { --classroom-icon: url("/ui/icons/book_open.svg"); background: #e1e9f4; }
+#toolbarViewer .pdfSidebarNotification::after { display: none; }
+#documentName { max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: #555; margin: 0 12px 0 4px; }
+#classroomNavigation { display: flex; align-items: center; gap: 3px; margin-left: 6px; padding-left: 10px; border-left: 1px solid #c7c7c7; }
+#classroomNavigation > .toolbarHorizontalGroup { gap: 4px; }
+#classroomNavigation .loadingInput { height: 44px; }
+#pageNumber { width: 55px; height: 42px; font-size: 16px !important; padding: 0 8px; box-sizing: border-box; text-align: center; background: white; border: 1px solid #bcbcbc; border-radius: 2px; }
+#numPages { font-size: 15px; min-width: 42px; }
+#scaleSelectContainer { height: 44px; width: 112px; margin: 0 5px; background: transparent; border: 0; }
+#scaleSelectContainer::after { mask-image: url("/ui/icons/chevron_down.svg"); width: 16px; height: 16px; right: 4px; }
+#scaleSelect { background: transparent; color: #242424; border: 0; width: 100%; height: 44px; padding: 0 22px 0 8px; font-size: 14px; }
+#selectionToggle { width: 44px; min-width: 44px; margin-right: 6px; }
+#selectionToggle::after { display: none; }
+#selectionToggle[aria-checked="true"] { --classroom-icon: url("/ui/icons/text_selection.svg"); color: #15519b; background: #e1e9f4; }
+.selection-disabled #viewerContainer .textLayer,
+.selection-disabled #viewerContainer .textLayer *,
+.classroom-presenting #viewerContainer * { -webkit-user-select: none !important; user-select: none !important; }
+.selection-disabled #viewerContainer .textLayer { pointer-events: none; }
+#viewerContainer { background: #e6e6e6; touch-action: pan-x pan-y pinch-zoom; }
+.pdfViewer .page { border: 0; box-shadow: 0 1px 6px #00000018; margin: 14px auto 18px; }
+#findbar { top: 52px; right: 0; left: auto; font-size: 14px; }
+#findInput { min-height: 34px; }
+#findbar .toolbarButton { min-width: 36px; min-height: 36px; }
+#viewsManager { --sidebar-width: 260px; }
+#defaultAppsButton::before, #licensesButton::before { display: none; }
+
+#emptyState { position: absolute; inset: var(--toolbar-height) 0 0; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 1; background: #e6e6e6; color: #444; user-select: none; }
+#emptyState h1 { font-size: 28px; font-weight: 500; margin: 0 0 16px; }
+#emptyState p { font-size: 15px; color: #757575; margin: 0 0 24px; }
+#emptyOpen { padding: 0 24px; background: white; border: 1px solid #aaa; min-width: 130px; font-size: 15px; }
+#emptyOpen::before { display: none; }
+#readerMessage { position: fixed; z-index: 100000; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff7ed; color: #7c2d12; border: 1px solid #fdba74; padding: 10px 12px 10px 20px; border-radius: 6px; max-width: 80vw; display: flex; align-items: center; gap: 16px; font-size: 14px; }
+#readerMessageClose { padding: 0 14px; color: #7c2d12; font-size: 13px; }
+#readerMessageClose::before { display: none; }
+
+.classroom-presenting .toolbar, .classroom-presenting #viewsManager { display: none !important; }
+.classroom-presenting #viewerContainer { inset: 0 !important; overflow: hidden; background: #151515; touch-action: none; }
+.classroom-presenting .pdfViewer .page { margin: 0 auto !important; border: 0; box-shadow: none; }
+.classroom-presenting .annotationLayer { pointer-events: none; }
+#presentationControls { position: fixed; right: 16px; bottom: 80px; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 10000; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: #202020f5; border: 1px solid #555; box-shadow: 0 4px 20px #0005; color: white; user-select: none; }
+#presentationControls button { height: 48px; min-width: 88px; border: 1px solid #626262; border-radius: 5px; padding: 0 16px; font-size: 16px; color: white; background: #303030; }
+#presentationControls button::before { display: none; }
+#presentationControls button:hover { background: #454545; }
+#presentationControls button:disabled { opacity: .3; }
+#presentationPage { min-width: 70px; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+#presentationExit { margin-left: 8px; }
+#presentationMenuToggle { position: fixed; right: 16px; bottom: 16px; z-index: 10001; width: 48px; height: 48px; border: 1px solid #666; border-radius: 8px; background: #202020d9; color: white; }
+#presentationMenuToggle:hover { background: #414141; }
+#presentationMenuToggle[aria-expanded="true"] { --classroom-icon: url("/ui/icons/chevron_down.svg"); }
+#presentationControls[hidden], #presentationMenuToggle[hidden] { display: none !important; }
+@media (max-width: 480px) { #presentationControls { gap: 4px; padding: 6px; } #presentationControls button { min-width: 64px; padding: 0 8px; font-size: 14px; } #presentationPage { min-width: 48px; } #presentationExit { margin-left: 0; } }
+
+@media (min-width: 1500px) { #documentName { max-width: 280px; } }
+@media (max-width: 1250px) { #documentName { max-width: 110px; } #toolbarContainer #toolbarViewer { gap: 4px; } }
+@media (max-width: 1120px) { #documentName { display: none; } #scaleSelectContainer { width: 94px; } }
+@media (max-width: 960px) {
+  #toolbarContainer #toolbarViewer { justify-content: flex-start; column-gap: 0; row-gap: 2px; }
+  #toolbarViewerRight { margin-left: auto; }
+  #toolbarContainer #toolbarViewer .hiddenMediumView { display: flex !important; }
+}
+@media (max-width: 800px) {
+  #toolbarViewerRight { flex: 1 0 100% !important; justify-content: flex-end; }
+  #toolbarViewerMiddle { margin-left: auto; }
+  #selectionToggle { margin-right: auto; }
+}
+@media print {
+  #emptyState, #presentationControls, #presentationMenuToggle, #readerMessage { display: none !important; }
+}
