@@ -1,10 +1,10 @@
-ChalkViewPDF 0.2.3
+ChalkViewPDF 0.2.4
 Windows 10 / 11 · 64 位 · 中文 · 离线使用
 
 开始使用
 免安装版：完整解压压缩包，双击文件夹中的“ChalkViewPDF.exe”。
 请保留同一文件夹里的其他文件，它们是自带的浏览器运行组件。
-安装版：运行“ChalkViewPDF-0.2.3-Setup-x64.exe”安装程序，再从桌面图标打开。
+安装版：运行“ChalkViewPDF-0.2.4-Setup-x64.exe”安装程序，再从桌面图标打开。
 两种版本均已包含浏览器内核、PDF 显示组件、中文界面与字体解码资源。
 使用时无需联网，也不需要另行安装 Chrome、Python 或其他运行环境。
 

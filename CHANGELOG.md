@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.4 — 2026-11-28
+
+- Correct icon export distortion caused by constrained Windows window sizes or display scaling.
+- Redraw the original folded-document icon with balanced paper, fold and label proportions.
+- Export application and PDF association ICOs in nine sizes from a fixed square canvas.
+
 ## 0.2.3 — 2026-11-14
 
 - Rename the project, executable, installer, shortcuts and Windows application registration to ChalkViewPDF.

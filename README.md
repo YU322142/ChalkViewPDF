@@ -8,7 +8,7 @@
 
 ## 使用
 
-支持 Windows 10/11 **64 位**。下载 `ChalkViewPDF-0.2.3-Portable-x64.zip` 后完整解压，运行 `ChalkViewPDF.exe`；也可以安装 `ChalkViewPDF-0.2.3-Setup-x64.exe`。
+支持 Windows 10/11 **64 位**。下载 `ChalkViewPDF-0.2.4-Portable-x64.zip` 后完整解压，运行 `ChalkViewPDF.exe`；也可以安装 `ChalkViewPDF-0.2.4-Setup-x64.exe`。
 
 所有运行组件均已打包，教学机无需联网，也无需安装 Chrome、Python 或开发环境。免安装版需要保留同目录下的全部文件。
 
