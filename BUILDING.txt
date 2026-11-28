@@ -16,20 +16,21 @@ ChalkViewPDF：源码运行与重新打包
   npm.cmd run test:desktop
   npm.cmd run test:races
   npm.cmd run test:layout
+  npm.cmd run test:overlays
 
 生成 Windows 离线程序：
   npm.cmd run package:dir
   npm.cmd run package:installer
 
 产物位于 release。win-unpacked 文件夹是完整免安装版，不能只复制其中的 exe。
-安装版是“ChalkViewPDF-0.2.4-Setup-x64.exe”。
+安装版是“ChalkViewPDF-0.2.5-Setup-x64.exe”。
 程序未配置代码签名证书，不会自动更新或下载运行组件。
 
 PDF.js 已完整放在 vendor/pdfjs，固定为 6.5.438。
 PDF.js JavaScript 保持上游版本；替代字体的 OFL 更新见 vendor/pdfjs/LOCAL_CHANGES.md。
 app/main.cjs 在本地响应中加入自定义样式和入口。
 ui/bootstrap.js 设置只读、中文及禁用脚本选项；ui/customize.js 处理工具栏、
-选择模式和放映；ui/customize.css 对照参考图调整阅读界面。
+选择模式和放映；ui/fluent-theme.css 定义系统深浅色配色；ui/customize.css 调整 Fluent 风格阅读界面。
 tests/fixtures 已包含测试 PDF，无需访问之前项目的临时目录。
 tools/make-fixtures.py 仅用于重新生成演示 PDF，需要 Python、Pillow 与 pypdf；
 源码包已包含 resources/demo.pdf，正常构建无需运行该生成脚本。

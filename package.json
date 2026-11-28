@@ -1,6 +1,6 @@
 {
   "name": "chalkviewpdf",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "private": true,
   "description": "Offline PDF reader for Windows touch displays with reading and presentation modes",
   "author": "ChalkViewPDF contributors",
@@ -11,6 +11,7 @@
     "test": "node --test tests/core.test.cjs",
     "test:desktop": "node tests/run-desktop.cjs",
     "test:races": "node tests/run-races.cjs",
+    "test:overlays": "node tests/run-overlays.cjs",
     "test:layout": "node tests/run-layout.cjs",
     "package:dir": "electron-builder --win dir --x64",
     "package:installer": "electron-builder --win nsis --x64"

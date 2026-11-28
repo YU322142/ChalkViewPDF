@@ -256,6 +256,11 @@
 
   function buildToolbar() {
     const toolbar = $('toolbarViewer');
+    // Scope toolbar sizing/masks to its actual controls, never descendant menus.
+    for (const id of ['viewsManagerToggleButton', 'zoomOutButton', 'zoomInButton', 'previous',
+      'next', 'viewFindButton', 'printButton', 'secondaryToolbarToggleButton']) {
+      $(id).classList.add('classroomToolbarButton');
+    }
     const left = $('toolbarViewerLeft');
     const middle = $('toolbarViewerMiddle');
     const right = $('toolbarViewerRight');
@@ -322,7 +327,62 @@
     }).observe(toolbar);
   }
 
+  function buildFindBar() {
+    const bar = $('findbar');
+    const input = $('findInput');
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', '在文档中查找');
+    input.setAttribute('aria-label', '查找文字');
+
+    const clear = button('findClear', '', '清除查找文字', () => {
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.focus();
+    });
+    clear.disabled = !input.value;
+    input.addEventListener('input', () => { clear.disabled = !input.value; });
+    input.parentElement.append(clear);
+
+    const close = () => {
+      app.findBar.close();
+      $('viewFindButton').focus();
+    };
+    const navigation = $('findNextButton').parentElement;
+    $('findPreviousButton').setAttribute('aria-label', '上一个匹配项');
+    $('findNextButton').setAttribute('aria-label', '下一个匹配项');
+    navigation.append(button('findClose', '', '关闭查找', close));
+    bar.addEventListener('keydown', event => {
+      if (event.key === 'Escape') close();
+    });
+
+    const options = document.createElement('div');
+    options.id = 'findOptions';
+    options.hidden = true;
+    options.append($('findbarOptionsOneContainer'), $('findbarOptionsTwoContainer'));
+    const toggle = button('findOptionsToggle', '选项', '展开查找选项', () => {
+      options.hidden = !options.hidden;
+      toggle.setAttribute('aria-expanded', String(!options.hidden));
+      toggle.title = options.hidden ? '展开查找选项' : '收起查找选项';
+    });
+    toggle.removeAttribute('aria-label');
+    toggle.setAttribute('aria-controls', options.id);
+    toggle.setAttribute('aria-expanded', 'false');
+
+    const status = document.createElement('div');
+    status.id = 'findStatusRow';
+    status.append(toggle, $('findbarMessageContainer'));
+    bar.append(status, options);
+  }
+
   function buildOverlays() {
+    const printDialog = $('printServiceDialog');
+    const printTitle = printDialog.querySelector('.row > span');
+    printTitle.id = 'printProgressTitle';
+    printDialog.setAttribute('aria-labelledby', printTitle.id);
+    printDialog.querySelector('progress').setAttribute('aria-labelledby', printTitle.id);
+    const printPercent = printDialog.querySelector('.relative-progress');
+    printPercent.id = 'printProgressPercent';
+    printPercent.setAttribute('aria-live', 'polite');
     const empty = document.createElement('div');
     empty.id = 'emptyState';
     const title = document.createElement('h1');
@@ -363,6 +423,7 @@
   }
 
   buildToolbar();
+  buildFindBar();
   buildOverlays();
   let viewportWidth = 0;
   let viewportHeight = 0;

@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, dialog, ipcMain, protocol, session, shell, nativeTheme } = require('electron');
 const fs = require('node:fs');
 const fsp = require('node:fs/promises');
 const path = require('node:path');
@@ -44,7 +44,7 @@ async function readerHtml() {
   html = html.replace(/content="default-src[^\"]*"/, `content="${CSP}"`);
   html = html.replace('<title>PDF.js viewer</title>', '<title>ChalkViewPDF</title>');
   html = html.replace('<meta charset="utf-8" />', '<meta charset="utf-8" /><base href="classroom://app/pdfjs/web/" /><script src="classroom://app/ui/bootstrap.js"></script>');
-  html = html.replace('</head>', '<link rel="stylesheet" href="classroom://app/ui/customize.css" /></head>');
+  html = html.replace('</head>', '<link rel="stylesheet" href="classroom://app/ui/fluent-theme.css" /><link rel="stylesheet" href="classroom://app/ui/customize.css" /></head>');
   return html;
 }
 
@@ -76,6 +76,11 @@ async function initializeHost() {
   if (initialized) return;
   initialized = true;
   Menu.setApplicationMenu(null);
+  nativeTheme.on('updated', () => {
+    for (const window of windows) {
+      if (!window.isDestroyed()) window.setBackgroundColor(nativeTheme.shouldUseDarkColors ? '#202020' : '#f5f5f5');
+    }
+  });
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
   session.defaultSession.setPermissionCheckHandler(() => false);
   session.defaultSession.webRequest.onBeforeRequest({ urls: ['http://*/*', 'https://*/*', 'ftp://*/*', 'ws://*/*', 'wss://*/*'] },
@@ -174,7 +179,7 @@ async function createReaderWindow({ show = true, initialPath = null } = {}) {
   await initializeHost();
   const window = new BrowserWindow({
     width: 1360, height: 900, minWidth: 720, minHeight: 520,
-    title: 'ChalkViewPDF', backgroundColor: '#e6e6e6', show: false,
+    title: 'ChalkViewPDF', backgroundColor: nativeTheme.shouldUseDarkColors ? '#202020' : '#f5f5f5', show: false,
     autoHideMenuBar: true,
     icon: path.join(ROOT, 'resources', 'chalkviewpdf.ico'),
     webPreferences: {

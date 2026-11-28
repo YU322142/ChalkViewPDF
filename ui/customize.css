@@ -1,17 +1,11 @@
 :root {
-  color-scheme: light;
   --toolbar-height: 64px;
-  --toolbar-bg-color: #f7f7f7;
-  --body-bg-color: #e6e6e6;
-  --toolbar-horizontal-padding: 10px;
+  --toolbar-horizontal-padding: 12px;
   --toolbar-vertical-padding: 8px;
-  --toolbar-icon-bg-color: #2e2e2e;
-  --toolbar-icon-hover-bg-color: #111;
-  --toolbar-border-bottom: 1px solid #c4c4c4;
-  --icon-size: 22px;
+  --icon-size: 20px;
 }
-html, body, button, input, select { font-family: "Segoe UI", "Microsoft YaHei UI", sans-serif; }
-body { background: #e6e6e6; }
+html, body, button, input, select { font-family: var(--cv-font); }
+body { background: var(--cv-canvas); color: var(--cv-text); }
 #editorModeButtons, #editorModeSeparator, #downloadButton, #secondaryDownload,
 #cursorToolButtons, #viewBookmark, #viewBookmarkSeparator, #viewsManagerAddFileButton,
 #viewsManagerStatus, #viewsManagerStatusAction, #viewsManagerStatusUndo,
@@ -19,20 +13,20 @@ body { background: #e6e6e6; }
 #toolbarViewer .toolbarButtonSpacer, #toolbarViewer .splitToolbarButtonSeparator,
 #toolbarViewer .verticalToolbarSeparator, #openFile { display: none !important; }
 
-#toolbarContainer { height: var(--toolbar-height); padding: 0 12px; box-shadow: none; }
+/* Primary toolbar: nested flyouts deliberately do not receive these rules. */
+#toolbarContainer { --menuitem-height: 44px; height: var(--toolbar-height); padding: 0 12px; background: var(--cv-chrome); box-shadow: none; border-bottom: 1px solid var(--cv-stroke-subtle); }
 #toolbarContainer #toolbarViewer { min-height: 64px; height: auto; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 8px 0; box-sizing: border-box; }
-#toolbarViewer > #toolbarViewerLeft, #toolbarViewer > #toolbarViewerMiddle, #toolbarViewer > #toolbarViewerRight {
-  display: flex; align-items: center; gap: 4px; height: 48px; margin: 0;
-}
+#toolbarViewer > :is(#toolbarViewerLeft, #toolbarViewerMiddle, #toolbarViewerRight) { display: flex; align-items: center; gap: 4px; height: 48px; margin: 0; }
 #toolbarContainer #toolbarViewerLeft { margin-inline-start: 0 !important; }
 #toolbarViewerMiddle { flex: 0 0 auto; }
 #toolbarViewerRight { margin-left: auto; }
-#toolbarViewer .toolbarButtonWithContainer { display: flex; align-items: center; height: 44px; }
-#toolbarViewer .toolbarButton, .classroomButton { box-sizing: border-box; min-width: 44px; min-height: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: transparent; border-radius: 5px; position: relative; color: #242424; cursor: pointer; }
-#toolbarViewer .toolbarButton::before, .classroomButton::before { content: ""; position: absolute; width: 24px; height: 24px; inset: auto; top: 50%; left: 50%; margin: 0; transform: translate(-50%,-50%); background-color: currentColor; mask: var(--classroom-icon) center / contain no-repeat; }
-.classroomButton:hover, #toolbarViewer .toolbarButton:hover { background: #e6e6e6; }
-.classroomButton:focus-visible { outline: 2px solid #3478cd; outline-offset: 1px; }
-.classroomButton:disabled { opacity: 0.35; cursor: default; }
+#toolbarViewer > :is(#toolbarViewerLeft, #toolbarViewerMiddle, #toolbarViewerRight) > .toolbarButtonWithContainer { display: flex; align-items: center; height: 44px; }
+#toolbarViewer .classroomToolbarButton, .classroomButton { box-sizing: border-box; min-width: 44px; min-height: 44px; height: 44px; padding: 0; margin: 0; border: 0; background: transparent; border-radius: var(--cv-radius-control); position: relative; color: var(--cv-text); cursor: pointer; font: 400 14px/20px var(--cv-font); }
+#toolbarViewer .classroomToolbarButton::before, .classroomButton::before { content: ""; position: absolute; width: 24px; height: 24px; inset: auto; top: 50%; left: 50%; margin: 0; transform: translate(-50%,-50%); background-color: currentColor; mask: var(--classroom-icon) center / contain no-repeat; }
+.classroomButton:hover, #toolbarViewer .classroomToolbarButton:hover { background: var(--cv-hover); }
+.classroomButton:active, #toolbarViewer .classroomToolbarButton:active { background: var(--cv-pressed); }
+.classroomButton:focus-visible, #toolbarViewer .classroomToolbarButton:focus-visible { outline: 2px solid var(--cv-focus); outline-offset: 2px; }
+.classroomButton:disabled, #toolbarViewer .classroomToolbarButton:disabled { opacity: .4; cursor: default; }
 #viewsManagerToggleButton { --classroom-icon: url("/ui/icons/panel_left.svg"); }
 #openDocument { --classroom-icon: url("/ui/icons/folder_open.svg"); }
 #zoomOutButton { --classroom-icon: url("/ui/icons/subtract.svg"); }
@@ -42,64 +36,295 @@ body { background: #e6e6e6; }
 #next { --classroom-icon: url("/ui/icons/chevron_down.svg"); }
 #classroomRotate { --classroom-icon: url("/ui/icons/arrow_clockwise.svg"); }
 #classroomLayout { --classroom-icon: url("/ui/icons/document_one_page.svg"); }
-#selectionToggle { --classroom-icon: url("/ui/icons/hand_left.svg"); }
+#selectionToggle { --classroom-icon: url("/ui/icons/hand_left.svg"); width: 44px; min-width: 44px; margin-right: 6px; }
+#selectionToggle::after { display: none; }
 #viewFindButton { --classroom-icon: url("/ui/icons/search.svg"); }
 #printButton { --classroom-icon: url("/ui/icons/print.svg"); }
 #secondaryToolbarToggleButton { --classroom-icon: url("/ui/icons/settings.svg"); }
-#classroomPresentation { --classroom-icon: url("/ui/icons/slide_play.svg"); display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 96px; font-size: 15px; font-weight: 500; }
+#classroomPresentation { --classroom-icon: url("/ui/icons/slide_play.svg"); display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 96px; background: var(--cv-brand); color: var(--cv-on-brand); font-weight: 600; }
+#classroomPresentation:hover { background: var(--cv-brand-hover); }
+#classroomPresentation:active { background: var(--cv-brand-pressed); }
 #classroomPresentation::before { position: static; transform: none; flex: 0 0 24px; }
-#presentationMenuToggle { --classroom-icon: url("/ui/icons/more_horizontal.svg"); }
-#classroomLayout[aria-pressed="true"] { --classroom-icon: url("/ui/icons/book_open.svg"); background: #e1e9f4; }
+#classroomLayout[aria-pressed="true"], #selectionToggle[aria-checked="true"] { color: var(--cv-brand-text); background: var(--cv-brand-tint); }
+#classroomLayout[aria-pressed="true"] { --classroom-icon: url("/ui/icons/book_open.svg"); }
+#selectionToggle[aria-checked="true"] { --classroom-icon: url("/ui/icons/text_selection.svg"); }
 #toolbarViewer .pdfSidebarNotification::after { display: none; }
-#documentName { max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: #555; margin: 0 12px 0 4px; }
-#classroomNavigation { display: flex; align-items: center; gap: 3px; margin-left: 6px; padding-left: 10px; border-left: 1px solid #c7c7c7; }
+#documentName { max-width: 180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; color: var(--cv-text-secondary); margin: 0 12px 0 4px; }
+#classroomNavigation { display: flex; align-items: center; gap: 3px; margin-left: 6px; padding-left: 10px; border-left: 1px solid var(--cv-stroke-subtle); }
 #classroomNavigation > .toolbarHorizontalGroup { gap: 4px; }
 #classroomNavigation .loadingInput { height: 44px; }
-#pageNumber { width: 55px; height: 42px; font-size: 16px !important; padding: 0 8px; box-sizing: border-box; text-align: center; background: white; border: 1px solid #bcbcbc; border-radius: 2px; }
-#numPages { font-size: 15px; min-width: 42px; }
-#scaleSelectContainer { height: 44px; width: 112px; margin: 0 5px; background: transparent; border: 0; }
-#scaleSelectContainer::after { mask-image: url("/ui/icons/chevron_down.svg"); width: 16px; height: 16px; right: 4px; }
-#scaleSelect { background: transparent; color: #242424; border: 0; width: 100%; height: 44px; padding: 0 22px 0 8px; font-size: 14px; }
-#selectionToggle { width: 44px; min-width: 44px; margin-right: 6px; }
-#selectionToggle::after { display: none; }
-#selectionToggle[aria-checked="true"] { --classroom-icon: url("/ui/icons/text_selection.svg"); color: #15519b; background: #e1e9f4; }
-.selection-disabled #viewerContainer .textLayer,
-.selection-disabled #viewerContainer .textLayer *,
+#toolbarContainer #toolbarViewer input { font-family: var(--cv-font); }
+#pageNumber { width: 55px; height: 42px; font-size: 16px !important; padding: 0 8px; box-sizing: border-box; text-align: center; color: var(--cv-text); background: var(--cv-surface); border: 1px solid var(--cv-stroke); border-radius: var(--cv-radius-control); }
+#pageNumber:focus { outline: 2px solid var(--cv-focus); outline-offset: -2px; }
+#numPages { font-size: 14px; min-width: 42px; color: var(--cv-text-secondary); }
+#scaleSelectContainer { height: 44px; width: 112px; margin: 0 5px; background: var(--cv-surface); border: 1px solid var(--cv-stroke); border-radius: var(--cv-radius-control); box-sizing: border-box; }
+#scaleSelectContainer::after { mask-image: url("/ui/icons/chevron_down.svg"); width: 16px; height: 16px; right: 6px; }
+#scaleSelect { appearance: none; background: transparent; color: var(--cv-text); border: 0; width: 100%; height: 42px; padding: 0 26px 0 12px; font: 14px/20px var(--cv-font); }
+#scaleSelect:focus-visible { outline: 2px solid var(--cv-focus); outline-offset: -2px; border-radius: var(--cv-radius-control); }
+#scaleSelect option { background: var(--cv-surface); color: var(--cv-text); }
+.selection-disabled #viewerContainer .textLayer, .selection-disabled #viewerContainer .textLayer *,
 .classroom-presenting #viewerContainer * { -webkit-user-select: none !important; user-select: none !important; }
 .selection-disabled #viewerContainer .textLayer { pointer-events: none; }
-#viewerContainer { background: #e6e6e6; touch-action: pan-x pan-y pinch-zoom; }
-.pdfViewer .page { border: 0; box-shadow: 0 1px 6px #00000018; margin: 14px auto 18px; }
-#findbar { top: 52px; right: 0; left: auto; font-size: 14px; }
-#findInput { min-height: 34px; }
-#findbar .toolbarButton { min-width: 36px; min-height: 36px; }
-#viewsManager { --sidebar-width: 260px; }
-#defaultAppsButton::before, #licensesButton::before { display: none; }
+#viewerContainer { background: var(--cv-canvas); touch-action: pan-x pan-y pinch-zoom; }
+.pdfViewer .page { border: 0; background-color: #fff; box-shadow: 0 1px 8px #00000026; margin: 14px auto 18px; }
 
-#emptyState { position: absolute; inset: var(--toolbar-height) 0 0; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 1; background: #e6e6e6; color: #444; user-select: none; }
-#emptyState h1 { font-size: 28px; font-weight: 500; margin: 0 0 16px; }
-#emptyState p { font-size: 15px; color: #757575; margin: 0 0 24px; }
-#emptyOpen { padding: 0 24px; background: white; border: 1px solid #aaa; min-width: 130px; font-size: 15px; }
+/* Fluent flyouts have their own columns, sizes and scrolling, not toolbar geometry. */
+#secondaryToolbar { --menuitem-height: 44px; width: 288px; max-width: calc(100vw - 24px); height: auto; max-height: none; padding: 4px; box-sizing: border-box; color: var(--cv-text); background: var(--cv-surface); border: 1px solid var(--cv-stroke-subtle); border-radius: var(--cv-radius-menu); box-shadow: var(--cv-shadow-menu); }
+#secondaryToolbarButtonContainer { max-height: min(640px, calc(100dvh - var(--toolbar-height) - 28px)); padding: 4px; gap: 2px; overscroll-behavior: contain; scrollbar-width: thin; overflow-x: hidden; }
+#secondaryToolbar .toolbarButton.labeled { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; height: 44px; flex: 0 0 44px; padding: 0 12px; gap: 10px; justify-content: flex-start; border-radius: var(--cv-radius-control); color: var(--cv-text); font: 400 14px/20px var(--cv-font); white-space: normal; }
+#secondaryToolbar .toolbarButton.labeled::before { display: inline-block; position: static; flex: 0 0 20px; width: 20px; height: 20px; margin: 0; transform: none; background-color: currentColor; mask: var(--cv-menu-icon, url("/ui/icons/document_one_page.svg")) center / contain no-repeat !important; }
+#secondaryToolbar .toolbarButton.labeled > span { display: block; width: auto; height: auto; min-width: 0; flex: 1; overflow: visible; }
+#secondaryToolbar .toolbarButton.labeled:hover { background: var(--cv-hover); }
+#secondaryToolbar .toolbarButton.labeled:is(.toggled, [aria-checked="true"]) { background: var(--cv-brand-tint); color: var(--cv-brand-text); }
+#secondaryToolbar .toolbarButton.labeled:focus-visible { outline: 2px solid var(--cv-focus); outline-offset: -2px; }
+#secondaryToolbar .horizontalToolbarSeparator { width: auto; height: 1px; flex: 0 0 1px; margin: 4px 8px; border: 0; background: var(--cv-stroke-subtle); }
+#cursorToolButtons + .horizontalToolbarSeparator { display: none; }
+#secondaryOpenFile { --cv-menu-icon: url("/ui/icons/folder_open.svg"); }
+#firstPage { --cv-menu-icon: url("/ui/icons/arrow_previous.svg"); }
+#lastPage { --cv-menu-icon: url("/ui/icons/arrow_next.svg"); }
+#pageRotateCw { --cv-menu-icon: url("/ui/icons/arrow_clockwise.svg"); }
+#pageRotateCcw { --cv-menu-icon: url("/ui/icons/arrow_counterclockwise.svg"); }
+#scrollPage { --cv-menu-icon: url("/ui/icons/document_page_break.svg"); }
+#scrollVertical { --cv-menu-icon: url("/ui/icons/arrow_sort.svg"); }
+#scrollHorizontal { --cv-menu-icon: url("/ui/icons/arrow_bidirectional_left_right.svg"); }
+#scrollWrapped { --cv-menu-icon: url("/ui/icons/grid.svg"); }
+#spreadNone { --cv-menu-icon: url("/ui/icons/document_one_page.svg"); }
+#spreadOdd, #spreadEven { --cv-menu-icon: url("/ui/icons/book_open.svg"); }
+#documentProperties { --cv-menu-icon: url("/ui/icons/info.svg"); }
+#defaultAppsButton { --cv-menu-icon: url("/ui/icons/settings.svg"); }
+#licensesButton { --cv-menu-icon: url("/ui/icons/document_bullet_list.svg"); }
+
+/* Find panel. Keep the PDF.js controls and its search state. */
+#findbar {
+  position: fixed;
+  inset: calc(var(--toolbar-height) + 8px) 12px auto auto;
+  width: min(450px, calc(100vw - 24px));
+  min-width: 0;
+  min-height: 0;
+  padding: 10px;
+  gap: 8px;
+  color: var(--cv-text);
+  background: var(--cv-surface);
+  border: 1px solid var(--cv-stroke-subtle);
+  border-radius: var(--cv-radius-menu);
+  box-shadow: var(--cv-shadow-menu);
+  font: 14px/20px var(--cv-font);
+}
+#findbar:not(.hidden) { display: grid; grid-template-columns: minmax(0, 1fr); }
+#findbar::before, #findbar::after { display: none; }
+#findbar > * { width: 100%; height: auto; padding: 0; }
+#findbar #findInputContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+#findInputContainer > .loadingInput { flex: 1; min-width: 0; }
+#findInputContainer > .loadingInput::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  width: 18px;
+  height: 18px;
+  background: var(--cv-text-secondary);
+  mask: url("/ui/icons/search.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+#findInputContainer > .loadingInput:has(#findInput[data-status="pending"])::before { visibility: hidden; }
+#findbar #findInputContainer .loadingInput:has(> #findInput[data-status="pending"])::after { inset-inline: 9px auto; }
+#findbar #findInputContainer #findInput {
+  min-width: 0;
+  min-height: 44px;
+  width: 100%;
+  margin: 0;
+  padding: 0 42px 0 36px;
+  box-sizing: border-box;
+  font: 14px/20px var(--cv-font);
+  color: var(--cv-text);
+  background: var(--cv-surface-alt);
+  border: 1px solid var(--cv-stroke);
+  border-radius: var(--cv-radius-control);
+}
+#findbar #findInputContainer #findInput::placeholder { color: var(--cv-text-secondary); }
+#findbar #findInputContainer #findInput[aria-invalid="true"] {
+  background: var(--cv-warning-bg);
+  color: var(--cv-warning-text);
+  border-color: var(--cv-warning-stroke);
+}
+#findInput:focus { outline: 2px solid var(--cv-focus); outline-offset: -2px; }
+#findbar #findInputContainer > .toolbarHorizontalGroup:not(.loadingInput) { flex: none; gap: 2px; }
+#findbar .toolbarButton {
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  border-radius: var(--cv-radius-control);
+}
+#findPreviousButton::before { mask-image: url("/ui/icons/chevron_up.svg") !important; }
+#findNextButton::before { mask-image: url("/ui/icons/chevron_down.svg") !important; }
+#findClear, #findClose { --classroom-icon: url("/ui/icons/dismiss.svg"); }
+#findClear { position: absolute; inset: 0 0 auto auto; }
+#findClear:disabled { visibility: hidden; }
+#findClear::before { width: 20px; height: 20px; }
+#findClose { border-left: 1px solid var(--cv-stroke-subtle); }
+#findStatusRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+}
+#findOptionsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-weight: 600;
+}
+#findOptionsToggle::before {
+  position: static;
+  width: 16px;
+  height: 16px;
+  transform: none;
+  mask-image: url("/ui/icons/chevron_down.svg");
+}
+#findOptionsToggle[aria-expanded="true"]::before { transform: rotate(180deg); }
+#findbar:has(#findOptions input:checked) #findOptionsToggle { color: var(--cv-brand-text); background: var(--cv-brand-tint); }
+#findbar #findStatusRow #findbarMessageContainer {
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  flex-flow: row wrap;
+  justify-content: flex-end;
+  align-items: center;
+}
+#findbar #findStatusRow #findbarMessageContainer .toolbarLabel {
+  min-height: 0;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  line-height: 18px;
+  text-align: end;
+}
+#findbar #findbarMessageContainer #findResultsCount {
+  color: var(--cv-brand-text);
+  background: var(--cv-brand-tint);
+  border-radius: var(--cv-radius-control);
+  padding: 4px 8px;
+}
+#findbar #findbarMessageContainer #findMsg { color: var(--cv-text-secondary); }
+#findOptions:not([hidden]) {
+  display: grid;
+  gap: 2px;
+  border-top: 1px solid var(--cv-stroke-subtle);
+  padding-top: 6px;
+}
+#findOptions > .toolbarHorizontalGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+}
+#findbar #findOptions .toggleButton {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: auto;
+  min-height: 44px;
+  margin: 0;
+  padding-inline: 8px;
+  border-radius: var(--cv-radius-control);
+}
+#findbar .toggleButton input[type="checkbox"] {
+  position: static;
+  flex: none;
+  opacity: 1;
+  width: 16px;
+  height: 16px;
+  margin: 0 8px 0 0;
+  accent-color: var(--cv-brand);
+}
+#findbar #findOptions label {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-height: 44px;
+  font: 14px/20px var(--cv-font);
+  cursor: pointer;
+}
+
+/* Document navigation sidebar. */
+#viewsManager {
+  --sidebar-width: 260px;
+  --sidebar-bg-color: var(--cv-surface-alt);
+  --sidebar-backdrop-filter: none;
+  --sidebar-border-radius: var(--cv-radius-menu);
+  --header-bg: var(--cv-chrome);
+  --views-text-color: var(--cv-text);
+  --button-hover-bg: var(--cv-hover);
+  --button-active-bg: var(--cv-pressed);
+  --button-focus-outline-color: var(--cv-focus);
+  --image-current-border-color: var(--cv-brand);
+  --image-current-page-number-fg: var(--cv-on-brand);
+}
+#outlinesView .treeItem > a, #attachmentsView .treeItem > a { min-height: 36px; box-sizing: border-box; padding: 8px 12px; border-radius: var(--cv-radius-control); font: 14px/20px var(--cv-font); color: var(--cv-text); }
+#outlinesView .treeItem > a:hover, #attachmentsView .treeItem > a:hover { background: var(--cv-hover); }
+
+/* Dialogs, including the actual PDF.js preparing-print overlay. */
+dialog { max-width: calc(100vw - 32px); max-height: calc(100dvh - 32px); box-sizing: border-box; padding: 24px; color: var(--cv-text); background: var(--cv-surface); border: 1px solid var(--cv-stroke-subtle); border-radius: var(--cv-radius-dialog); box-shadow: var(--cv-shadow-dialog); font: 400 14px/20px var(--cv-font); }
+dialog::backdrop { background: var(--cv-backdrop); }
+dialog .buttonRow { justify-content: flex-end; gap: 8px; margin-top: 24px; }
+dialog :is(.secondaryButton, .primaryButton) { min-height: 44px; min-width: 96px; padding: 0 20px; border: 1px solid var(--cv-stroke); border-radius: var(--cv-radius-control); background: var(--cv-surface); color: var(--cv-text); font: 600 14px/20px var(--cv-font); }
+dialog .secondaryButton:hover { background: var(--cv-hover); }
+dialog .primaryButton { border-color: transparent; background: var(--cv-brand); color: var(--cv-on-brand); }
+dialog .primaryButton:hover { background: var(--cv-brand-hover); }
+dialog button:focus-visible { outline: 2px solid var(--cv-focus); outline-offset: 2px; }
+dialog .toolbarField { min-height: 40px; padding: 8px 12px; box-sizing: border-box; color: var(--cv-text); background: var(--cv-surface-alt); border: 1px solid var(--cv-stroke); border-radius: var(--cv-radius-control); }
+#passwordDialog { min-width: min(400px, calc(100vw - 32px)); text-align: start; }
+#passwordDialog .toolbarField { width: 100%; }
+#documentPropertiesDialog { width: min(560px, calc(100vw - 32px)); overflow: auto; text-align: start; }
+#documentPropertiesDialog .row { display: grid; grid-template-columns: minmax(96px, .85fr) minmax(0, 1.8fr); align-items: baseline; gap: 12px; margin: 12px 0; }
+#documentPropertiesDialog .row > :is(span, p) { display: block; min-width: 0; max-width: none; width: auto; margin: 0; overflow-wrap: anywhere; }
+#documentPropertiesDialog .row > span { color: var(--cv-text-secondary); }
+#printServiceDialog { width: min(440px, calc(100vw - 32px)); min-width: 0; }
+#printServiceDialog > .row { display: block; }
+#printServiceDialog > .row:first-child { margin-bottom: 20px; }
+#printServiceDialog > .row:first-child > span { display: block; font-size: 20px; font-weight: 600; line-height: 28px; }
+#printServiceDialog > .row:nth-child(2) { display: grid; grid-template-columns: minmax(0, 1fr) 56px; align-items: center; gap: 16px; min-height: 24px; }
+#printServiceDialog progress { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 4px; overflow: hidden; border: 0; border-radius: 999px; background: var(--cv-stroke-subtle); }
+#printServiceDialog progress::-webkit-progress-bar { background: var(--cv-stroke-subtle); border-radius: 999px; }
+#printServiceDialog progress::-webkit-progress-value { background: var(--cv-brand); border-radius: 999px; }
+#printServiceDialog .relative-progress { display: block; text-align: end; font-size: 14px; line-height: 20px; color: var(--cv-text-secondary); font-variant-numeric: tabular-nums; }
+
+/* Empty and error states. */
+#emptyState { position: absolute; inset: var(--toolbar-height) 0 0; display: flex; align-items: center; justify-content: center; flex-direction: column; z-index: 1; padding: 24px; box-sizing: border-box; background: var(--cv-canvas); color: var(--cv-text); user-select: none; }
+#emptyState h1 { font-size: 28px; line-height: 36px; font-weight: 600; margin: 0 0 12px; }
+#emptyState p { font-size: 14px; line-height: 20px; color: var(--cv-text-secondary); margin: 0 0 24px; }
+#emptyOpen { padding: 0 24px; background: var(--cv-brand); color: var(--cv-on-brand); min-width: 140px; font-weight: 600; }
+#emptyOpen:hover { background: var(--cv-brand-hover); }
 #emptyOpen::before { display: none; }
-#readerMessage { position: fixed; z-index: 100000; bottom: 24px; left: 50%; transform: translateX(-50%); background: #fff7ed; color: #7c2d12; border: 1px solid #fdba74; padding: 10px 12px 10px 20px; border-radius: 6px; max-width: 80vw; display: flex; align-items: center; gap: 16px; font-size: 14px; }
-#readerMessageClose { padding: 0 14px; color: #7c2d12; font-size: 13px; }
+#readerMessage { position: fixed; z-index: 100000; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--cv-warning-bg); color: var(--cv-warning-text); border: 1px solid var(--cv-warning-stroke); padding: 8px 8px 8px 20px; border-radius: var(--cv-radius-menu); box-shadow: var(--cv-shadow-menu); max-width: min(680px, calc(100vw - 32px)); width: max-content; box-sizing: border-box; display: flex; align-items: center; gap: 16px; font: 14px/20px var(--cv-font); }
+#readerMessageClose { padding: 0 14px; color: var(--cv-warning-text); }
 #readerMessageClose::before { display: none; }
 
+/* Presentations stay dark in either system theme. */
 .classroom-presenting .toolbar, .classroom-presenting #viewsManager { display: none !important; }
-.classroom-presenting #viewerContainer { inset: 0 !important; overflow: hidden; background: #151515; touch-action: none; }
+.classroom-presenting #viewerContainer { inset: 0 !important; overflow: hidden; background: #141414; touch-action: none; }
 .classroom-presenting .pdfViewer .page { margin: 0 auto !important; border: 0; box-shadow: none; }
 .classroom-presenting .annotationLayer { pointer-events: none; }
-#presentationControls { position: fixed; right: 16px; bottom: 80px; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 10000; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: 10px; background: #202020f5; border: 1px solid #555; box-shadow: 0 4px 20px #0005; color: white; user-select: none; }
-#presentationControls button { height: 48px; min-width: 88px; border: 1px solid #626262; border-radius: 5px; padding: 0 16px; font-size: 16px; color: white; background: #303030; }
+#presentationControls { position: fixed; right: 16px; bottom: 80px; max-width: calc(100vw - 32px); box-sizing: border-box; z-index: 10000; display: flex; align-items: center; gap: 8px; padding: 8px; border-radius: var(--cv-radius-menu); background: #292929f5; border: 1px solid #555; box-shadow: 0 8px 24px #0006; color: #fff; user-select: none; }
+#presentationControls button { height: 48px; min-width: 88px; border: 1px solid #666; border-radius: var(--cv-radius-control); padding: 0 16px; font: 400 16px/22px var(--cv-font); color: #fff; background: #333; }
 #presentationControls button::before { display: none; }
 #presentationControls button:hover { background: #454545; }
-#presentationControls button:disabled { opacity: .3; }
+#presentationControls button:focus-visible { outline-color: #85c1ff; }
+#presentationControls button:disabled { opacity: .35; }
 #presentationPage { min-width: 70px; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
 #presentationExit { margin-left: 8px; }
-#presentationMenuToggle { position: fixed; right: 16px; bottom: 16px; z-index: 10001; width: 48px; height: 48px; border: 1px solid #666; border-radius: 8px; background: #202020d9; color: white; }
+#presentationMenuToggle { --classroom-icon: url("/ui/icons/more_horizontal.svg"); position: fixed; right: 16px; bottom: 16px; z-index: 10001; width: 48px; height: 48px; border: 1px solid #666; border-radius: var(--cv-radius-menu); background: #292929e6; color: #fff; }
 #presentationMenuToggle:hover { background: #414141; }
 #presentationMenuToggle[aria-expanded="true"] { --classroom-icon: url("/ui/icons/chevron_down.svg"); }
 #presentationControls[hidden], #presentationMenuToggle[hidden] { display: none !important; }
-@media (max-width: 480px) { #presentationControls { gap: 4px; padding: 6px; } #presentationControls button { min-width: 64px; padding: 0 8px; font-size: 14px; } #presentationPage { min-width: 48px; } #presentationExit { margin-left: 0; } }
 
 @media (min-width: 1500px) { #documentName { max-width: 280px; } }
 @media (max-width: 1250px) { #documentName { max-width: 110px; } #toolbarContainer #toolbarViewer { gap: 4px; } }
@@ -109,11 +334,10 @@ body { background: #e6e6e6; }
   #toolbarViewerRight { margin-left: auto; }
   #toolbarContainer #toolbarViewer .hiddenMediumView { display: flex !important; }
 }
-@media (max-width: 800px) {
-  #toolbarViewerRight { flex: 1 0 100% !important; justify-content: flex-end; }
-  #toolbarViewerMiddle { margin-left: auto; }
-  #selectionToggle { margin-right: auto; }
-}
+@media (max-width: 800px) { #toolbarViewerRight { flex: 1 0 100% !important; justify-content: flex-end; } #toolbarViewerMiddle { margin-left: auto; } #selectionToggle { margin-right: auto; } }
+@media (max-width: 480px) { #presentationControls { gap: 4px; padding: 6px; } #presentationControls button { min-width: 64px; padding: 0 8px; font-size: 14px; } #presentationPage { min-width: 48px; } #presentationExit { margin-left: 0; } dialog { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; } }
 @media print {
+  body { background: transparent; }
   #emptyState, #presentationControls, #presentationMenuToggle, #readerMessage { display: none !important; }
 }

@@ -121,6 +121,46 @@ async function run() {
   }
   assert.ok(Math.max(...toolbarIcons.map(i=>i.center))-Math.min(...toolbarIcons.map(i=>i.center))<=1, JSON.stringify(toolbarIcons));
   record('Primary toolbar uses one icon family with equal sizes and aligned centers');
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }] });
+  await cdp.evaluate('window.PDFViewerApplication.pdfViewer.currentScaleValue="page-fit"');
+  await waitFor('window.PDFViewerApplication.pdfViewer.getPageView(0)?.renderingState === 3', 'fit-page preview');
+  await cdp.evaluate('new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))');
+  await capture('01-reading.png');
+  await cdp.evaluate('document.getElementById("secondaryToolbarToggleButton").click()');
+  await waitFor('!document.getElementById("secondaryToolbar").classList.contains("hidden")', 'tools menu');
+  await capture('07-menu-light.png');
+  await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await waitFor('matchMedia("(prefers-color-scheme: dark)").matches', 'dark media preference');
+  const dark = await cdp.evaluate(`(() => {
+    const menu = getComputedStyle(document.getElementById('secondaryToolbar'));
+    const canvas = document.querySelector('.pdfViewer .page canvas');
+    return { panel: menu.backgroundColor, text: menu.color,
+      paper: [...canvas.getContext('2d').getImageData(2, 2, 1, 1).data] };
+  })()`);
+  assert.ok(dark.panel.match(/\d+/g).slice(0, 3).every(n => Number(n) < 100), JSON.stringify(dark));
+  assert.ok(dark.text.match(/\d+/g).slice(0, 3).every(n => Number(n) > 180), JSON.stringify(dark));
+  assert.deepEqual(dark.paper, [255, 255, 255, 255]);
+  await capture('07-menu-dark.png');
+  await cdp.evaluate('window.PDFViewerApplication.secondaryToolbar.close()');
+  await capture('01-reading-dark.png');
+  await cdp.evaluate(`(() => {
+    document.getElementById('viewFindButton').click();
+    const input = document.getElementById('findInput');
+    input.value = '中文文字显示测试';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  })()`);
+  await waitFor('document.getElementById("findResultsCount").textContent.trim().length > 0', 'packaged search match');
+  assert.equal(await cdp.evaluate('document.getElementById("findOptions").hidden'), true);
+  await capture('08-find-dark.png');
+  await cdp.evaluate('document.getElementById("findOptionsToggle").click()');
+  assert.equal(await cdp.evaluate('document.getElementById("findOptions").hidden'), false);
+  await capture('08-find-options-dark.png');
+  await cdp.evaluate('document.getElementById("findOptionsToggle").click();document.getElementById("findClear").click()');
+  await waitFor('document.getElementById("findResultsCount").textContent.trim() === ""', 'packaged clear search');
+  await cdp.evaluate('document.getElementById("findClose").click();window.PDFViewerApplication.page=1');
+  record('Packaged Find shows match counts, expands options and clears the query');
+  await cdp.send('Emulation.setEmulatedMedia', { features: [] });
+  record('Packaged reader and open menu respond to preferred dark theme while PDF paper stays white');
   await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 681, deviceScaleFactor: 2, mobile: false });
   await cdp.evaluate('window.PDFViewerApplication.pdfViewer.currentScale=0.8');
   await waitFor('window.PDFViewerApplication.pdfViewer.getPageView(0)?.renderingState===3', 'reference-size rendering');

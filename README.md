@@ -8,13 +8,15 @@
 
 ## 使用
 
-支持 Windows 10/11 **64 位**。下载 `ChalkViewPDF-0.2.4-Portable-x64.zip` 后完整解压，运行 `ChalkViewPDF.exe`；也可以安装 `ChalkViewPDF-0.2.4-Setup-x64.exe`。
+支持 Windows 10/11 **64 位**。下载 `ChalkViewPDF-0.2.5-Portable-x64.zip` 后完整解压，运行 `ChalkViewPDF.exe`；也可以安装 `ChalkViewPDF-0.2.5-Setup-x64.exe`。
 
 所有运行组件均已打包，教学机无需联网，也无需安装 Chrome、Python 或开发环境。免安装版需要保留同目录下的全部文件。
 
 ## 功能
 
+- Fluent 风格界面，自动跟随 Windows 深浅色模式，保留 PDF 原始颜色。
 - 连续滚动阅读、缩略图与目录、搜索、页码跳转、旋转和打印。
+- 查找面板可清除关键词、在匹配项之间跳转。点击「选项」可展开匹配条件。
 - 默认禁止选择 PDF 文字，手掌图标可切换文字选择；每次打开新文件恢复禁止选择。
 - 单页/双页切换自动适合宽度；工具栏缩放后水平居中，支持不同尺寸和旋转的页面。
 - 点击“放映”全屏逐页显示；右下角菜单默认收起，展开后可翻页与退出。
@@ -35,6 +37,7 @@ npm test
 npm run test:desktop
 npm run test:layout
 npm run test:races
+npm run test:overlays
 npm run package:installer
 node tests/packaged-smoke.cjs
 ```

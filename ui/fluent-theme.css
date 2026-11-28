@@ -1,0 +1,116 @@
+/* Original Fluent-inspired tokens; system fonts and licensed Fluent SVG icons. */
+:root {
+  color-scheme: light dark;
+  --cv-font: "Segoe UI Variable Text", "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  --cv-text: #242424;
+  --cv-text-secondary: #616161;
+  --cv-disabled: #a0a0a0;
+  --cv-surface: #ffffff;
+  --cv-surface-alt: #fafafa;
+  --cv-chrome: #f5f5f5;
+  --cv-canvas: #e8eaed;
+  --cv-hover: #ebebeb;
+  --cv-pressed: #e0e0e0;
+  --cv-stroke: #d1d1d1;
+  --cv-stroke-subtle: #e5e5e5;
+  --cv-brand: #0f6cbd;
+  --cv-brand-hover: #115ea3;
+  --cv-brand-pressed: #0f548c;
+  --cv-brand-tint: #ebf3fc;
+  --cv-brand-text: #0f548c;
+  --cv-on-brand: #ffffff;
+  --cv-focus: #0f6cbd;
+  --cv-warning-bg: #fff4ce;
+  --cv-warning-text: #5d4a00;
+  --cv-warning-stroke: #e5ce82;
+  --cv-shadow-menu: 0 8px 24px #00000024, 0 2px 6px #00000012;
+  --cv-shadow-dialog: 0 24px 64px #00000030, 0 4px 12px #00000018;
+  --cv-backdrop: #00000040;
+  --cv-radius-control: 4px;
+  --cv-radius-menu: 8px;
+  --cv-radius-dialog: 12px;
+
+  /* Bridges for unmodified PDF.js components. */
+  --main-color: var(--cv-text);
+  --body-bg-color: var(--cv-canvas);
+  --toolbar-bg-color: var(--cv-chrome);
+  --toolbar-icon-bg-color: var(--cv-text-secondary);
+  --toolbar-icon-hover-bg-color: var(--cv-text);
+  --toolbar-icon-opacity: 1;
+  --doorhanger-icon-opacity: 1;
+  --toolbar-border-color: var(--cv-stroke-subtle);
+  --toolbar-border-bottom: 1px solid var(--cv-stroke-subtle);
+  --separator-color: var(--cv-stroke-subtle);
+  --doorhanger-bg-color: var(--cv-surface);
+  --doorhanger-border-color: var(--cv-stroke-subtle);
+  --doorhanger-hover-color: var(--cv-text);
+  --doorhanger-separator-color: var(--cv-stroke-subtle);
+  --field-color: var(--cv-text);
+  --field-bg-color: var(--cv-surface);
+  --field-border-color: var(--cv-stroke);
+  --button-hover-color: var(--cv-hover);
+  --button-hover-text-color: var(--cv-text);
+  --toggled-btn-color: var(--cv-brand-text);
+  --toggled-btn-text-color: var(--cv-brand-text);
+  --toggled-btn-bg-color: var(--cv-brand-tint);
+  --toggled-hover-active-btn-color: var(--cv-brand-tint);
+  --dropdown-btn-bg-color: var(--cv-surface);
+  --dropdown-btn-border: 1px solid var(--cv-stroke);
+  --sidebar-toolbar-bg-color: var(--cv-chrome);
+  --sidebar-narrow-bg-color: var(--cv-chrome);
+  --progressBar-color: var(--cv-brand);
+  --progressBar-bg-color: var(--cv-stroke-subtle);
+  --page-bg-color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cv-text: #f5f5f5;
+    --cv-text-secondary: #d6d6d6;
+    --cv-disabled: #858585;
+    --cv-surface: #292929;
+    --cv-surface-alt: #242424;
+    --cv-chrome: #202020;
+    --cv-canvas: #141414;
+    --cv-hover: #383838;
+    --cv-pressed: #424242;
+    --cv-stroke: #666666;
+    --cv-stroke-subtle: #404040;
+    --cv-brand: #479ef5;
+    --cv-brand-hover: #62abf5;
+    --cv-brand-pressed: #2886de;
+    --cv-brand-tint: #0c314e;
+    --cv-brand-text: #85c1ff;
+    --cv-on-brand: #0b1b2c;
+    --cv-focus: #85c1ff;
+    --cv-warning-bg: #433519;
+    --cv-warning-text: #fde7aa;
+    --cv-warning-stroke: #786344;
+    --cv-shadow-menu: 0 8px 24px #00000070, 0 2px 6px #00000040;
+    --cv-shadow-dialog: 0 24px 64px #00000090, 0 4px 12px #00000060;
+    --cv-backdrop: #00000080;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --cv-text: CanvasText;
+    --cv-text-secondary: CanvasText;
+    --cv-disabled: GrayText;
+    --cv-surface: Canvas;
+    --cv-surface-alt: Canvas;
+    --cv-chrome: Canvas;
+    --cv-canvas: Canvas;
+    --cv-hover: ButtonFace;
+    --cv-pressed: ButtonFace;
+    --cv-stroke: ButtonText;
+    --cv-stroke-subtle: ButtonText;
+    --cv-brand: Highlight;
+    --cv-brand-text: Highlight;
+    --cv-brand-tint: Canvas;
+    --cv-on-brand: HighlightText;
+    --cv-focus: Highlight;
+    --cv-shadow-menu: none;
+    --cv-shadow-dialog: none;
+  }
+}

@@ -1,4 +1,4 @@
-ChalkViewPDF 0.2.4 — Third-party notices
+ChalkViewPDF 0.2.5 — Third-party notices
 
 Application customization code: MIT (see LICENSE).
 
